@@ -4,19 +4,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Soar Free: Paragliding Simulator</title>
-    <link rel="icon" href="./favicon.svg" />
-    <link rel="preload" href="./coast.webp" as="image" />
-    <script type="module" crossorigin src="./assets/index-BEksBpRk.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
-    <link rel="modulepreload" crossorigin href="./assets/preload-helper-DVGy2Y_0.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DjMpcY0T.css">
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="preload" href="/coast.webp" as="image" />
+    <script type="module" crossorigin src="/assets/index-B4M4-Ezt.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-BnyTyFZV.js">
+    <link rel="modulepreload" crossorigin href="/assets/preload-helper-D3w1SgxO.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-gepjfNdw.css">
   </head>
   <body>
     <canvas id="view" tabindex="-1" aria-label="Flight view"></canvas>
     <section id="loading" class="poster">
       <div class="stack">
         <div class="brand">
-          <img class="logo" src="./soar-free.svg" alt="Soar Free" />
+          <img class="logo" src="/soar-free.svg" alt="Soar Free" />
           <div class="subtitle">Paragliding Simulator</div>
         </div>
         <div class="loader" role="status">
@@ -29,12 +29,12 @@
 
     <dialog id="menu" class="poster" aria-labelledby="title">
       <div class="utilities">
-        <button id="sound" title="Mute (M)" aria-label="Mute"><svg><use href="./icons.svg#sound"/></svg></button>
-        <button id="screen" title="Enter fullscreen" aria-label="Enter fullscreen"><svg><use href="./icons.svg#expand"/></svg></button>
+        <button id="sound" title="Mute (M)" aria-label="Mute"><svg><use href="/icons.svg#sound"/></svg></button>
+        <button id="screen" title="Enter fullscreen" aria-label="Enter fullscreen"><svg><use href="/icons.svg#expand"/></svg></button>
       </div>
       <div class="stack">
         <div class="brand">
-          <img class="logo" src="./soar-free.svg" alt="Soar Free" />
+          <img class="logo" src="/soar-free.svg" alt="Soar Free" />
           <div class="subtitle">Paragliding Simulator</div>
         </div>
         <div class="result">
@@ -44,28 +44,28 @@
           <dl id="report"></dl>
         </div>
         <div class="actions">
-          <button class="action primary" id="resume"><svg><use href="./icons.svg#play"/></svg>Resume<kbd>Esc</kbd></button>
-          <button class="action primary" id="launch"><svg><use href="./icons.svg#play"/></svg>Launch<kbd>Enter</kbd></button>
-          <button class="action" id="practice"><svg><use href="./icons.svg#target"/></svg>Landing practice</button>
-          <button class="action" id="restart"><svg><use href="./icons.svg#restart"/></svg><span>Restart flight</span><kbd>R</kbd></button>
-          <button class="action" id="settings"><svg><use href="./icons.svg#setup"/></svg>Flight setup</button>
-          <button class="action" id="help"><svg><use href="./icons.svg#book"/></svg>How to fly<kbd>H</kbd></button>
-          <button class="action" id="home"><svg><use href="./icons.svg#home"/></svg>Main menu</button>
+          <button class="action primary" id="resume"><svg><use href="/icons.svg#play"/></svg>Resume<kbd>Esc</kbd></button>
+          <button class="action primary" id="launch"><svg><use href="/icons.svg#play"/></svg>Launch<kbd>Enter</kbd></button>
+          <button class="action" id="practice"><svg><use href="/icons.svg#target"/></svg>Landing practice</button>
+          <button class="action" id="restart"><svg><use href="/icons.svg#restart"/></svg><span>Restart flight</span><kbd>R</kbd></button>
+          <button class="action" id="settings"><svg><use href="/icons.svg#setup"/></svg>Flight setup</button>
+          <button class="action" id="help"><svg><use href="/icons.svg#book"/></svg>How to fly<kbd>H</kbd></button>
+          <button class="action" id="home"><svg><use href="/icons.svg#home"/></svg>Main menu</button>
         </div>
       </div>
       <footer>
         <button id="conditions" title="Flight setup">
-          <svg><use href="./icons.svg#pin"/></svg><span id="location"></span>
-          <svg><use href="./icons.svg#wind"/></svg><span id="weather"></span>
-          <svg><use href="./icons.svg#right"/></svg>
+          <svg><use href="/icons.svg#pin"/></svg><span id="location"></span>
+          <svg><use href="/icons.svg#wind"/></svg><span id="weather"></span>
+          <svg><use href="/icons.svg#right"/></svg>
         </button>
-        <button id="credits"><svg><use href="./icons.svg#info"/></svg>Credits</button>
+        <button id="credits"><svg><use href="/icons.svg#info"/></svg>Credits</button>
       </footer>
     </dialog>
 
     <dialog id="options" class="panel" aria-labelledby="setup-title">
       <form id="setup" method="dialog">
-        <header><h2 id="setup-title">Flight setup</h2><button type="button" class="close" aria-label="Close"><svg><use href="./icons.svg#close"/></svg></button></header>
+        <header><h2 id="setup-title">Flight setup</h2><button type="button" class="close" aria-label="Close"><svg><use href="/icons.svg#close"/></svg></button></header>
         <label>Launch site
           <select id="site"><option value="bali">Timbis, Bali</option><option value="hill">Practice hill</option></select>
         </label>
@@ -90,7 +90,7 @@
     </dialog>
 
     <dialog id="guide" class="panel" aria-labelledby="guide-title">
-      <header><h2 id="guide-title">How to fly</h2><button class="close" aria-label="Close"><svg><use href="./icons.svg#close"/></svg></button></header>
+      <header><h2 id="guide-title">How to fly</h2><button class="close" aria-label="Close"><svg><use href="/icons.svg#close"/></svg></button></header>
       <p id="advice"></p>
       <table>
         <tr><th>Action</th><th>Keyboard &amp; mouse</th><th>Gamepad</th></tr>
@@ -114,7 +114,7 @@
       <p>Aim for the rings. Face the wind and pull both brakes about a metre above the ground to flare.</p>
     </dialog>
     <dialog id="about" class="panel" aria-labelledby="credits-title">
-      <header><h2 id="credits-title">Credits</h2><button class="close" aria-label="Close"><svg><use href="./icons.svg#close"/></svg></button></header>
+      <header><h2 id="credits-title">Credits</h2><button class="close" aria-label="Close"><svg><use href="/icons.svg#close"/></svg></button></header>
       <h3>Bali · Bukit Peninsula</h3>
       <p id="credit"></p>
       <p>Soar Free is a game. Do not use it for pilot training or real flight planning.</p>
@@ -126,8 +126,8 @@
         <p><b id="near"></b> <span id="time"></span></p>
       </div>
       <div class="tools">
-        <button id="open-guide" tabindex="-1" title="How to fly (H)" aria-label="How to fly"><svg><use href="./icons.svg#book"/></svg></button>
-        <button id="pause" tabindex="-1" title="Pause (Esc)" aria-label="Pause"><svg><use href="./icons.svg#pause"/></svg></button>
+        <button id="open-guide" tabindex="-1" title="How to fly (H)" aria-label="How to fly"><svg><use href="/icons.svg#book"/></svg></button>
+        <button id="pause" tabindex="-1" title="Pause (Esc)" aria-label="Pause"><svg><use href="/icons.svg#pause"/></svg></button>
       </div>
       <canvas id="map" role="img"></canvas>
       <div class="flight">
@@ -139,7 +139,7 @@
         </dl>
         <div class="hands"><span><i id="brake-left"></i></span><i id="lean"></i><span><i id="brake-right"></i></span></div>
       </div>
-      <p class="states"><span id="ears" hidden>Big ears</span><svg id="muted" hidden><use href="./icons.svg#mute"/></svg></p>
+      <p class="states"><span id="ears" hidden>Big ears</span><svg id="muted" hidden><use href="/icons.svg#mute"/></svg></p>
       <p id="hint"></p>
       <p id="stats"></p>
     </section>

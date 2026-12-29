@@ -6,10 +6,10 @@
     <title>Soar Free: Paragliding Simulator</title>
     <link rel="icon" href="/favicon.svg" />
     <link rel="preload" href="/coast.webp" as="image" />
-    <script type="module" crossorigin src="/assets/index-1t4m8Doq.js"></script>
+    <script type="module" crossorigin src="/assets/index-DivgoX8n.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-BnyTyFZV.js">
     <link rel="modulepreload" crossorigin href="/assets/preload-helper-D3w1SgxO.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-CD9uXBW_.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-Dqk72-lU.css">
   </head>
   <body>
     <canvas id="view" tabindex="-1" aria-label="Flight view"></canvas>
@@ -67,7 +67,7 @@
       <form id="setup" method="dialog">
         <header><h2 id="setup-title">Flight setup</h2><button type="button" class="close" aria-label="Close"><svg><use href="/icons.svg#close"/></svg></button></header>
         <label>Launch site
-          <select id="site"><option value="bali">Timbis, Bali</option><option value="hill">Practice hill</option></select>
+          <select id="site"><option value="bali">Timbis, Bali</option><option value="oludeniz">Ölüdeniz, Turkey</option><option value="hill">Practice hill</option></select>
         </label>
         <p id="intro"></p>
         <label>South wind <output id="wind-value" for="wind-input"></output>
@@ -93,10 +93,13 @@
       <header><h2 id="guide-title">How to fly</h2><button class="close" aria-label="Close"><svg><use href="/icons.svg#close"/></svg></button></header>
       <p id="advice"></p>
       <table>
-        <tr><th>Action</th><th>Keyboard &amp; mouse</th><th>Gamepad</th></tr>
+        <thead><tr><th>Action</th><th>Keyboard &amp; mouse</th><th>Gamepad</th></tr></thead>
+        <tbody id="takeoff-guide">
         <tr><td>Takeoff: raise the wing / turn round</td><td>Hold / tap <kbd>S</kbd> or <kbd>↓</kbd></td><td>RB</td></tr>
         <tr><td>Takeoff: walk to the edge</td><td>Hold <kbd>W</kbd> or <kbd>↑</kbd></td><td>RB</td></tr>
         <tr><td>Takeoff: step under the wing</td><td><kbd>A</kbd> / <kbd>D</kbd></td><td>LT / RT</td></tr>
+        </tbody>
+        <tbody>
         <tr><td>Speed bar</td><td>Hold <kbd>W</kbd> or <kbd>↑</kbd></td><td>RB</td></tr>
         <tr><td>Left brake / right brake</td><td><kbd>A</kbd> or <kbd>←</kbd> / <kbd>D</kbd> or <kbd>→</kbd></td><td>LT / RT</td></tr>
         <tr><td>Pull one brake fully</td><td><kbd>Shift</kbd> + <kbd>A</kbd> or <kbd>D</kbd></td><td>Squeeze further</td></tr>
@@ -110,12 +113,13 @@
         <tr><td>Pause / restart</td><td><kbd>Esc</kbd> or <kbd>P</kbd> / <kbd>R</kbd></td><td>Start / Back</td></tr>
         <tr><td>Mute / help</td><td><kbd>M</kbd> / <kbd>H</kbd></td><td>—</td></tr>
         <tr><td>Menus: move / choose</td><td><kbd>↑</kbd> <kbd>↓</kbd> / <kbd>Enter</kbd></td><td>D-pad / A</td></tr>
+        </tbody>
       </table>
       <p>Aim for the rings. Face the wind and pull both brakes about a metre above the ground to flare.</p>
     </dialog>
     <dialog id="about" class="panel" aria-labelledby="credits-title">
       <header><h2 id="credits-title">Credits</h2><button class="close" aria-label="Close"><svg><use href="/icons.svg#close"/></svg></button></header>
-      <h3>Bali · Bukit Peninsula</h3>
+      <h3 id="credit-site"></h3>
       <p id="credit"></p>
       <p>Soar Free is a game. Do not use it for pilot training or real flight planning.</p>
     </dialog>
@@ -123,7 +127,7 @@
     <section id="hud" hidden>
       <div class="coast">
         <canvas id="route" aria-hidden="true"></canvas>
-        <p><b id="near"></b> <span id="time"></span></p>
+        <p><b id="near"></b> <span id="time"></span><span id="altitude"></span></p>
       </div>
       <div class="tools">
         <button id="open-guide" tabindex="-1" title="How to fly (H)" aria-label="How to fly"><svg><use href="/icons.svg#book"/></svg></button>

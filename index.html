@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Soar Free: Paragliding Simulator</title>
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="preload" href="./coast.webp" as="image" />
+    <script type="module" crossorigin src="./assets/index-BEksBpRk.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-DVGy2Y_0.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DjMpcY0T.css">
+  </head>
+  <body>
+    <canvas id="view" tabindex="-1" aria-label="Flight view"></canvas>
+    <section id="loading" class="poster">
+      <div class="stack">
+        <div class="brand">
+          <img class="logo" src="./soar-free.svg" alt="Soar Free" />
+          <div class="subtitle">Paragliding Simulator</div>
+        </div>
+        <div class="loader" role="status">
+          <progress id="progress" max="5" value="0" aria-label="Preparing flight"></progress>
+          <span id="stage">Starting simulator</span>
+          <button class="action primary" id="retry" hidden>Try again</button>
+        </div>
+      </div>
+    </section>
+
+    <dialog id="menu" class="poster" aria-labelledby="title">
+      <div class="utilities">
+        <button id="sound" title="Mute (M)" aria-label="Mute"><svg><use href="./icons.svg#sound"/></svg></button>
+        <button id="screen" title="Enter fullscreen" aria-label="Enter fullscreen"><svg><use href="./icons.svg#expand"/></svg></button>
+      </div>
+      <div class="stack">
+        <div class="brand">
+          <img class="logo" src="./soar-free.svg" alt="Soar Free" />
+          <div class="subtitle">Paragliding Simulator</div>
+        </div>
+        <div class="result">
+          <div id="summary"></div>
+          <h1 id="title"></h1>
+          <p id="message"></p>
+          <dl id="report"></dl>
+        </div>
+        <div class="actions">
+          <button class="action primary" id="resume"><svg><use href="./icons.svg#play"/></svg>Resume<kbd>Esc</kbd></button>
+          <button class="action primary" id="launch"><svg><use href="./icons.svg#play"/></svg>Launch<kbd>Enter</kbd></button>
+          <button class="action" id="practice"><svg><use href="./icons.svg#target"/></svg>Landing practice</button>
+          <button class="action" id="restart"><svg><use href="./icons.svg#restart"/></svg><span>Restart flight</span><kbd>R</kbd></button>
+          <button class="action" id="settings"><svg><use href="./icons.svg#setup"/></svg>Flight setup</button>
+          <button class="action" id="help"><svg><use href="./icons.svg#book"/></svg>How to fly<kbd>H</kbd></button>
+          <button class="action" id="home"><svg><use href="./icons.svg#home"/></svg>Main menu</button>
+        </div>
+      </div>
+      <footer>
+        <button id="conditions" title="Flight setup">
+          <svg><use href="./icons.svg#pin"/></svg><span id="location"></span>
+          <svg><use href="./icons.svg#wind"/></svg><span id="weather"></span>
+          <svg><use href="./icons.svg#right"/></svg>
+        </button>
+        <button id="credits"><svg><use href="./icons.svg#info"/></svg>Credits</button>
+      </footer>
+    </dialog>
+
+    <dialog id="options" class="panel" aria-labelledby="setup-title">
+      <form id="setup" method="dialog">
+        <header><h2 id="setup-title">Flight setup</h2><button type="button" class="close" aria-label="Close"><svg><use href="./icons.svg#close"/></svg></button></header>
+        <label>Launch site
+          <select id="site"><option value="bali">Timbis, Bali</option><option value="hill">Practice hill</option></select>
+        </label>
+        <p id="intro"></p>
+        <label>South wind <output id="wind-value" for="wind-input"></output>
+          <input id="wind-input" aria-label="South wind in metres per second" type="range" min="0" max="8" step="0.5" />
+        </label>
+        <p id="lift"></p>
+        <label>Turbulence
+          <select id="gusts"><option value="0">Smooth</option><option value="0.35">Light bumps</option><option value="0.7" selected>Normal</option><option value="1.4">Rough</option></select>
+        </label>
+        <label id="takeoff-choice">Takeoff
+          <select id="takeoff"><option value="ground">Raise the wing yourself</option><option value="up">Wing already overhead</option></select>
+        </label>
+        <label id="light-choice">Light
+          <select id="light"><option value="evening">Evening</option><option value="day">Midday</option></select>
+        </label>
+        <label class="check"><input id="assist" type="checkbox" checked /> Lean into turns automatically</label>
+        <p id="later" hidden>Wind, turbulence and takeoff change with the next flight. Pick another site or light from the main menu.</p>
+        <button class="action primary" id="done">Done</button>
+      </form>
+    </dialog>
+
+    <dialog id="guide" class="panel" aria-labelledby="guide-title">
+      <header><h2 id="guide-title">How to fly</h2><button class="close" aria-label="Close"><svg><use href="./icons.svg#close"/></svg></button></header>
+      <p id="advice"></p>
+      <table>
+        <tr><th>Action</th><th>Keyboard &amp; mouse</th><th>Gamepad</th></tr>
+        <tr><td>Takeoff: raise the wing / turn round</td><td>Hold / tap <kbd>S</kbd> or <kbd>↓</kbd></td><td>RB</td></tr>
+        <tr><td>Takeoff: walk to the edge</td><td>Hold <kbd>W</kbd> or <kbd>↑</kbd></td><td>RB</td></tr>
+        <tr><td>Takeoff: step under the wing</td><td><kbd>A</kbd> / <kbd>D</kbd></td><td>LT / RT</td></tr>
+        <tr><td>Speed bar</td><td>Hold <kbd>W</kbd> or <kbd>↑</kbd></td><td>RB</td></tr>
+        <tr><td>Left brake / right brake</td><td><kbd>A</kbd> or <kbd>←</kbd> / <kbd>D</kbd> or <kbd>→</kbd></td><td>LT / RT</td></tr>
+        <tr><td>Pull one brake fully</td><td><kbd>Shift</kbd> + <kbd>A</kbd> or <kbd>D</kbd></td><td>Squeeze further</td></tr>
+        <tr><td>Slow down / flare</td><td>Hold <kbd>S</kbd>, <kbd>↓</kbd> or <kbd>Space</kbd></td><td>LT + RT</td></tr>
+        <tr><td>Flap to lose speed and height</td><td>Tap <kbd>S</kbd> or <kbd>Space</kbd> quickly</td><td>Pump LT + RT</td></tr>
+        <tr><td>Open a folded side</td><td>Steer away from it and tap its brake</td><td>Same</td></tr>
+        <tr><td>Big ears (fold or open tips)</td><td><kbd>F</kbd></td><td>LB</td></tr>
+        <tr><td>Shift weight</td><td><kbd>Q</kbd> / <kbd>E</kbd></td><td>Left stick</td></tr>
+        <tr><td>Look around / reset</td><td>Drag / double-click</td><td>Right stick</td></tr>
+        <tr><td>Switch camera</td><td><kbd>C</kbd></td><td>Y</td></tr>
+        <tr><td>Pause / restart</td><td><kbd>Esc</kbd> or <kbd>P</kbd> / <kbd>R</kbd></td><td>Start / Back</td></tr>
+        <tr><td>Mute / help</td><td><kbd>M</kbd> / <kbd>H</kbd></td><td>—</td></tr>
+        <tr><td>Menus: move / choose</td><td><kbd>↑</kbd> <kbd>↓</kbd> / <kbd>Enter</kbd></td><td>D-pad / A</td></tr>
+      </table>
+      <p>Aim for the rings. Face the wind and pull both brakes about a metre above the ground to flare.</p>
+    </dialog>
+    <dialog id="about" class="panel" aria-labelledby="credits-title">
+      <header><h2 id="credits-title">Credits</h2><button class="close" aria-label="Close"><svg><use href="./icons.svg#close"/></svg></button></header>
+      <h3>Bali · Bukit Peninsula</h3>
+      <p id="credit"></p>
+      <p>Soar Free is a game. Do not use it for pilot training or real flight planning.</p>
+    </dialog>
+
+    <section id="hud" hidden>
+      <div class="coast">
+        <canvas id="route" aria-hidden="true"></canvas>
+        <p><b id="near"></b> <span id="time"></span></p>
+      </div>
+      <div class="tools">
+        <button id="open-guide" tabindex="-1" title="How to fly (H)" aria-label="How to fly"><svg><use href="./icons.svg#book"/></svg></button>
+        <button id="pause" tabindex="-1" title="Pause (Esc)" aria-label="Pause"><svg><use href="./icons.svg#pause"/></svg></button>
+      </div>
+      <canvas id="map" role="img"></canvas>
+      <div class="flight">
+        <canvas id="cut" aria-hidden="true"></canvas>
+        <dl>
+          <div><dd id="climb"></dd><dt>Climb m/s</dt></div>
+          <div><dd id="height"></dd><dt id="height-over"></dt></div>
+          <div><dd id="ground"></dd><dt>km/h</dt></div>
+        </dl>
+        <div class="hands"><span><i id="brake-left"></i></span><i id="lean"></i><span><i id="brake-right"></i></span></div>
+      </div>
+      <p class="states"><span id="ears" hidden>Big ears</span><svg id="muted" hidden><use href="./icons.svg#mute"/></svg></p>
+      <p id="hint"></p>
+      <p id="stats"></p>
+    </section>
+  </body>
+</html>
